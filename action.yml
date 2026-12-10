@@ -1,0 +1,56 @@
+name: Belay
+description: Run Belay's browser tests on a saved environment, follow them to the end, and pass or fail the job on the result.
+author: Belay
+branding:
+  icon: check-circle
+  color: blue
+
+inputs:
+  api-key:
+    description: The organization's API key. Pass it from a secret, such as secrets.BELAY_API_KEY.
+    required: true
+  project:
+    description: The project, by name or id. Required, except with a workflow id.
+    required: false
+  environment:
+    description: The saved environment to run on, by name or id.
+    required: true
+  tag:
+    description: Run every workflow with this tag. Give exactly one of tag, folder, all, workflow, or files.
+    required: false
+  folder:
+    description: Run every workflow in this folder.
+    required: false
+  all:
+    description: Set to true to run every workflow in the project.
+    required: false
+  workflow:
+    description: Run one workflow, by its id or its exact name.
+    required: false
+  files:
+    description: Run the steps in these workflow files, one path per line, from the repository's root. A path is a file, a folder (every .yaml and .yml file in it), or a pattern with * and **, such as belay/**/*.yaml. Nothing is saved unless update is true.
+    required: false
+  update:
+    description: Set to true to save the files to the project before running them, for the job that releases. It needs a key that can update workflows. A save that is refused starts nothing.
+    required: false
+  url:
+    description: Belay's address. Defaults to https://app.belayqa.com.
+    required: false
+  timeout-minutes:
+    description: How long to wait for the result, in minutes. The batch keeps running after it.
+    required: false
+    default: "60"
+
+outputs:
+  batch-id:
+    description: The batch's id (batch-...).
+  run-id:
+    description: With workflow, the run's id (run-...).
+  result:
+    description: The batch's result, passed, failed, or incomplete; with workflow, the run's outcome; running when the step stopped waiting first.
+  url:
+    description: The batch's page in Belay, or with workflow the run's.
+
+runs:
+  using: node24
+  main: dist/action.js
