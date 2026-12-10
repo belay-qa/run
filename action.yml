@@ -1,4 +1,4 @@
-name: Belay
+name: Belay Browser Tests
 description: Run Belay's browser tests on a saved environment, follow them to the end, and pass or fail the job on the result.
 author: Belay
 branding:
